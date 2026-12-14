@@ -1,5 +1,5 @@
 {
-  "name": "@ayanoteaspoon/protocol-apds",
+  "name": "@teaspoonlabs/protocol-apds",
   "version": "0.1.0",
   "description": "Protocol APDS — All-Purpose Design System: fast React + Tailwind CSS v4 + Radix UI component system with Arknights: Endfield inspired Signal aesthetic.",
   "license": "MIT",
