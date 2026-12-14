@@ -1,17 +1,49 @@
 {
-  "name": "protocol-apds",
-  "private": true,
+  "name": "@ayanoteaspoon/protocol-apds",
   "version": "0.1.0",
+  "description": "Protocol APDS — All-Purpose Design System: fast React + Tailwind CSS v4 + Radix UI component system with Arknights: Endfield inspired Signal aesthetic.",
+  "license": "MIT",
   "type": "module",
+  "homepage": "https://ayanoteaspoon.github.io/protocol-apds/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ayanoteaspoon/protocol-apds.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "main": "./dist-lib/index.js",
+  "module": "./dist-lib/index.js",
+  "types": "./dist-lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist-lib/index.d.ts",
+      "import": "./dist-lib/index.js"
+    },
+    "./styles.css": "./dist-lib/styles.css"
+  },
+  "files": [
+    "dist-lib",
+    "README.md"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:lib": "vite build --config vite.lib.config.ts",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
     "bench": "node scripts/bench.mjs",
     "icons:subset": "node scripts/subset-icons.mjs",
-    "icons:check": "node scripts/subset-icons.mjs --check"
+    "icons:check": "node scripts/subset-icons.mjs --check",
+    "prepublishOnly": "npm test && npm run icons:check && npm run build:lib"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
   },
   "dependencies": {
     "@daypicker/react": "^10.0.2",
@@ -42,8 +74,6 @@
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
     "echarts": "^6.1.0",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
     "react-hook-form": "^7.92.0",
     "react-resizable-panels": "^4.27.0",
     "tailwind-merge": "^3.0.1",
@@ -60,9 +90,12 @@
     "@vitejs/plugin-react": "^4.3.4",
     "jsdom": "^31.0.1",
     "playwright-core": "^1.65.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
     "tailwindcss": "^4.0.9",
     "typescript": "~5.7.2",
     "vite": "^6.2.0",
+    "vite-plugin-dts": "^4.5.4",
     "vitest": "^5.1.2"
   }
 }
