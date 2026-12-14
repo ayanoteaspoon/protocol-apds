@@ -8,6 +8,7 @@ const display = () => import('@/components/catalog/builtin-display-demos')
 
 const ButtonsDemo = lazyNamed(basic, 'ButtonsDemo')
 const SegmentedDemo = lazyNamed(basic, 'SegmentedDemo')
+const ToggleGroupDemo = lazyNamed(() => import('@/components/catalog/toggle-group-demo'), 'ToggleGroupDemo')
 const ChipGroupDemo = lazyNamed(basic, 'ChipGroupDemo')
 const InputsDemo = lazyNamed(basic, 'InputsDemo')
 const SwitchCheckboxRadioDemo = lazyNamed(forms, 'SwitchCheckboxRadioDemo')
@@ -38,6 +39,16 @@ export const BUILTIN_ITEMS: CatalogItem[] = [
     file: 'ui/segmented-control.tsx · ui/badge.tsx',
     description: 'Material 3 pill segmented selector and removable tonal filter chips.',
     render: () => <SegmentedDemo />,
+  },
+  {
+    id: 'toggle-group',
+    title: 'Toggle Group',
+    category: 'Buttons & Actions',
+    keywords: 'toggle group filter chip pill wrap single multiple select radio pressed keyboard',
+    file: 'ui/toggle-group.tsx',
+    description:
+      'Composable wrapping pill selector for 5+ filter options: single-select (optional deselect) or multi-select, with full arrow-key navigation.',
+    render: () => <ToggleGroupDemo />,
   },
   {
     id: 'chip-group',

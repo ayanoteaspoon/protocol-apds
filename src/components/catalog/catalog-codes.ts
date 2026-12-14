@@ -15,6 +15,16 @@ export const CATALOG_CODES: Record<string, string> = {
     { value: 'ultra', label: 'Ultra', icon: 'psychology' },
   ]}
 />`,
+  'toggle-group': `<ToggleGroup.Root type="single" deselectable value={sector} onValueChange={setSector} aria-label="Sector">
+  <ToggleGroup.Item value="valley-iv" icon="location_on">Valley IV</ToggleGroup.Item>
+  <ToggleGroup.Item value="wuling" icon="warehouse">Wuling Depot</ToggleGroup.Item>
+  <ToggleGroup.Item value="foundry" icon="factory">Foundry</ToggleGroup.Item>
+</ToggleGroup.Root>
+
+<ToggleGroup.Root type="multiple" value={caps} onValueChange={setCaps} aria-label="Capabilities">
+  <ToggleGroup.Item value="streaming" icon="bolt">Streaming</ToggleGroup.Item>
+  <ToggleGroup.Item value="grounding" icon="search">Grounding</ToggleGroup.Item>
+</ToggleGroup.Root>`,
   'chip-group': `<ChipGroup
   label="Service tags"
   max={3}
