@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils'
  * - Full pill geometry, tonal fills instead of boxy borders, 100ms transitions
  */
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full font-medium transition-colors duration-100 cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ink disabled:pointer-events-none disabled:opacity-45 disabled:grayscale',
+  'apds-touch-target inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full font-medium transition-colors duration-100 cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ink disabled:pointer-events-none disabled:opacity-45 disabled:grayscale',
   {
     variants: {
       variant: {

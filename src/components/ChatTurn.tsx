@@ -213,7 +213,7 @@ export const ChatTurn = React.memo(function ChatTurn({
             <Collapsible.Trigger asChild>
               <button
                 type="button"
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-surface-container-high px-3 py-1 text-xs font-medium text-on-surface-variant transition-colors duration-100 hover:bg-surface-container-highest hover:text-on-surface"
+                className="apds-touch-target inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-surface-container-high px-3 py-1 text-xs font-medium text-on-surface-variant transition-colors duration-100 hover:bg-surface-container-highest hover:text-on-surface"
               >
                 <Icon
                   name="psychology"

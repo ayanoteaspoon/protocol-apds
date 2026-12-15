@@ -1,3 +1,4 @@
+@import "./styles/composition.css";
 /*
  * Scan only the app's sources for utility candidates (not README/AGENTS.md,
  * scripts/ or build output), so the stylesheet ships only classes the UI uses.
@@ -421,12 +422,12 @@
 @media (pointer: coarse) {
   :root,
   :root[data-density="compact"] {
-    --control-h: 2.857rem;
-    --btn-sm: 2.286rem;
-    --btn-md: 2.571rem;
-    --btn-lg: 2.857rem;
-    --tab-h: 2.286rem;
-    --nav-row-h: 2.857rem;
+    --control-h: 44px;
+    --btn-sm: 44px;
+    --btn-md: 44px;
+    --btn-lg: 44px;
+    --tab-h: 44px;
+    --nav-row-h: 44px;
     --menu-item-py: 0.75rem;
     --row-h: 3.143rem;
     --cell-px: 0.875rem;
@@ -451,7 +452,7 @@ body,
 
 /* Material Symbols Outlined baseline */
 .material-symbols-outlined {
-  font-family: "Material Symbols Outlined";
+  font-family: var(--apds-icon-font, "Material Symbols Outlined");
   font-weight: normal;
   font-style: normal;
   display: inline-flex;

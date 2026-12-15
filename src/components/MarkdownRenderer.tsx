@@ -23,7 +23,7 @@ function CodeBlock({ language, code }: { language: string; code: string }) {
         <button
           type="button"
           onClick={handleCopy}
-          className="inline-flex cursor-pointer items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium text-on-surface-variant transition-colors duration-100 hover:bg-surface-container-high hover:text-on-surface"
+          className="apds-touch-target inline-flex cursor-pointer items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium text-on-surface-variant transition-colors duration-100 hover:bg-surface-container-high hover:text-on-surface"
         >
           <Icon name={copied ? 'check' : 'content_copy'} size={14} />
           <span>{copied ? 'Copied' : 'Copy'}</span>

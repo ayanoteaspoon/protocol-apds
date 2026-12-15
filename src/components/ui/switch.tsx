@@ -14,7 +14,7 @@ export const Switch = React.forwardRef<
   <SwitchPrimitives.Root
     ref={ref}
     className={cn(
-      'peer group inline-flex h-[24px] w-[42px] shrink-0 cursor-pointer items-center rounded-full border transition-colors duration-120 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ink disabled:cursor-not-allowed disabled:opacity-45 disabled:grayscale',
+      'apds-switch-control peer group inline-flex h-[24px] w-[42px] shrink-0 cursor-pointer items-center rounded-full border transition-colors duration-120 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ink disabled:cursor-not-allowed disabled:opacity-45 disabled:grayscale',
       'data-[state=unchecked]:border-outline data-[state=unchecked]:bg-surface-container-high',
       'data-[state=checked]:border-control data-[state=checked]:bg-control',
       className

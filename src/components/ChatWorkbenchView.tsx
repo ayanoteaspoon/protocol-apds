@@ -648,7 +648,7 @@ export const ChatWorkbenchView = memo(function ChatWorkbenchView({
                 <button
                   type="button"
                   onClick={() => setEditingTitle(true)}
-                  className="flex min-w-0 cursor-pointer items-center gap-1.5 rounded-full px-2.5 py-1 text-[14.5px] font-medium text-on-surface transition-colors duration-100 hover:bg-surface-container-high"
+                  className="apds-touch-target flex min-w-0 cursor-pointer items-center gap-1.5 rounded-full px-2.5 py-1 text-[14.5px] font-medium text-on-surface transition-colors duration-100 hover:bg-surface-container-high"
                 >
                   <span className="truncate">{promptTitle || 'Untitled prompt'}</span>
                   <Icon name="edit" size={14} className="text-on-surface-muted" />
@@ -704,7 +704,7 @@ export const ChatWorkbenchView = memo(function ChatWorkbenchView({
               <button
                 type="button"
                 onClick={() => setSystemExpanded((e) => !e)}
-                className="flex w-full cursor-pointer items-center justify-between gap-3 text-left"
+                className="apds-touch-target flex w-full cursor-pointer items-center justify-between gap-3 text-left"
               >
                 <div className="flex min-w-0 items-center gap-2">
                   <Icon name="tune" size={15} className="text-on-surface-variant" />
@@ -763,7 +763,7 @@ export const ChatWorkbenchView = memo(function ChatWorkbenchView({
                         key={chip}
                         type="button"
                         onClick={() => handleRun(chip)}
-                        className="cursor-pointer rounded-full bg-surface-container-high px-4 py-2 text-[13px] text-on-surface transition-colors duration-100 hover:bg-surface-container-highest"
+                        className="apds-touch-target cursor-pointer rounded-full bg-surface-container-high px-4 py-2 text-[13px] text-on-surface transition-colors duration-100 hover:bg-surface-container-highest"
                       >
                         {chip}
                       </button>

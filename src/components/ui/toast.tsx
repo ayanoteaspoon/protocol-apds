@@ -124,7 +124,7 @@ function ToastCard({
                 toast.onAction?.()
                 onDismiss(toast.id)
               }}
-              className="cursor-pointer rounded-full px-2.5 py-1 text-xs font-medium text-primary-ink transition-colors hover:bg-primary hover:text-on-primary"
+              className="apds-touch-target cursor-pointer rounded-full px-2.5 py-1 text-xs font-medium text-primary-ink transition-colors hover:bg-primary hover:text-on-primary"
             >
               {toast.actionLabel}
             </button>
@@ -134,7 +134,7 @@ function ToastCard({
             onClick={() => onDismiss(toast.id)}
             aria-label="Dismiss notification"
             className={cn(
-              'inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors',
+              'apds-touch-target inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors',
               toast.variant === 'danger'
                 ? 'text-on-danger-container/75 hover:bg-danger/15 hover:text-on-danger-container'
                 : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface'
@@ -155,7 +155,9 @@ function ToastCard({
 export function ToastViewport({
   toasts,
   onDismiss,
-}: {
+  className,
+  ...props
+}: Omit<React.HTMLAttributes<HTMLDivElement>, 'children'> & {
   toasts: ToastItem[]
   onDismiss: (id: string) => void
 }) {
@@ -223,8 +225,9 @@ export function ToastViewport({
 
   return (
     <div
+      {...props}
       aria-live="polite"
-      className="pointer-events-none fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-4 z-[60] flex w-[min(92vw,380px)] flex-col sm:right-5"
+      className={cn('apds-toast-viewport pointer-events-none fixed right-4 z-[60] flex w-[min(92vw,380px)] flex-col sm:right-5', className)}
     >
       {entries.map(({ item, state }) => (
         <ToastCard key={item.id} toast={item} state={state} onDismiss={onDismiss} />

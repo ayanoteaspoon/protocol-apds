@@ -1,3 +1,4 @@
+import { NavigationFrame, TopNav, ShellContent, ShellNavigation, BottomBar, NavItem } from './navigation-shell'
 import * as React from 'react'
 import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icon'
@@ -620,6 +621,12 @@ function CurtainCorner({ edge }: { edge: 'top' | 'bottom' }) {
 }
 
 export const AppShell = {
+  Frame: NavigationFrame,
+  TopNav,
+  Content: ShellContent,
+  Navigation: ShellNavigation,
+  BottomBar,
+  NavItem,
   Provider: AppShellProvider,
   Root: AppShellRoot,
   Rail: AppShellRail,

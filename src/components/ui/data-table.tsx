@@ -424,7 +424,7 @@ export function DataTable<T extends RowData>({
                           type="button"
                           onClick={col.getToggleSortingHandler()}
                           className={cn(
-                            'inline-flex max-w-full cursor-pointer items-center gap-1 rounded-md outline-none hover:text-on-surface focus-visible:ring-2 focus-visible:ring-primary-ink',
+                            'apds-touch-target inline-flex max-w-full cursor-pointer items-center gap-1 rounded-md outline-none hover:text-on-surface focus-visible:ring-2 focus-visible:ring-primary-ink',
                             align === 'right' && 'flex-row-reverse',
                             sorted && 'text-on-surface'
                           )}

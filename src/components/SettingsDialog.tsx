@@ -1,7 +1,8 @@
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icon'
-import { Tooltip } from '@/components/ui/tooltip'
+import { ToggleGroup } from '@/components/ui/toggle-group'
+import { Settings } from '@/components/patterns/settings'
 import { ProfileAvatar } from '@/components/ProfileAvatar'
 import { cn } from '@/lib/utils'
 import { PROFILE } from '@/data/profile'
@@ -25,12 +26,7 @@ interface SettingsDialogProps {
 }
 
 function Section({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <section className="flex flex-col gap-1.5">
-      <h3 className="type-label px-1 text-on-surface-muted">{label}</h3>
-      <div className="flex flex-col gap-1 rounded-2xl bg-surface-dialog-card p-2 ring-1 ring-outline-variant/60">{children}</div>
-    </section>
-  )
+  return <Settings.Section><Settings.Heading>{label}</Settings.Heading><Settings.Body>{children}</Settings.Body></Settings.Section>
 }
 
 /** 3-state theme switch: Dark · Hybrid (dark chrome + stone canvas) · Light. */
@@ -44,22 +40,23 @@ export function ThemeSwitch({
   onSelect: (mode: ThemeMode, accent: ThemeAccent) => void
 }) {
   return (
-    <div className="mb-1 flex items-center justify-between gap-2 px-3.5 py-1">
+    <Settings.Row>
       <span className="type-label text-on-surface-muted">Theme</span>
-      <div role="radiogroup" aria-label="Theme" className="flex items-center rounded-full bg-surface-dialog p-0.5 ring-1 ring-outline-variant/60">
+      <ToggleGroup.Root type="single" value={`${mode}-${accent}`} aria-label="Theme" onValueChange={value => {
+        const option = THEME_OPTIONS.find(opt => `${opt.mode}-${opt.accent}` === value)
+        if (option) onSelect(option.mode, option.accent)
+      }}>
         {THEME_OPTIONS.map((opt) => {
           const archived = ARCHIVED_ACCENTS.includes(opt.accent)
           const selected = opt.mode === mode && opt.accent === accent
           return (
-            <button
+            <ToggleGroup.Item
+              value={`${opt.mode}-${opt.accent}`}
               key={`${opt.mode}-${opt.accent}`}
               type="button"
-              role="radio"
-              aria-checked={selected}
-              aria-disabled={archived}
-              onClick={() => !archived && onSelect(opt.mode, opt.accent)}
+              disabled={archived}
               className={cn(
-                'inline-flex h-7 items-center gap-1.5 rounded-full px-2.5 text-[12px] font-medium transition-colors duration-100',
+                'inline-flex items-center gap-1.5 rounded-full px-2.5 text-[12px] font-medium transition-colors duration-100',
                 archived ? 'cursor-not-allowed opacity-35' : 'cursor-pointer',
                 selected
                   ? 'bg-surface-floating text-on-surface shadow-xs'
@@ -83,45 +80,22 @@ export function ThemeSwitch({
                 />
               </span>
               <span>{opt.label}</span>
-            </button>
+            </ToggleGroup.Item>
           )
         })}
-      </div>
-    </div>
+      </ToggleGroup.Root>
+    </Settings.Row>
   )
 }
 
 /** Comfortable ⇄ compact: resizes controls and table rows app-wide. */
 export function DensitySwitch({ density, onChange }: { density: Density; onChange: (d: Density) => void }) {
-  return (
-    <div className="mb-1 flex items-center justify-between gap-2 px-3.5 py-1">
-      <span className="type-label text-on-surface-muted">Density</span>
-      <div role="radiogroup" aria-label="Density" className="flex rounded-full bg-surface-dialog p-0.5 ring-1 ring-outline-variant/60">
-        {(
-          [
-            ['comfortable', 'density_medium', 'Comfortable'],
-            ['compact', 'density_small', 'Compact'],
-          ] as const
-        ).map(([value, icon, label]) => (
-          <Tooltip key={value} content={label}>
-            <button
-              type="button"
-              role="radio"
-              aria-checked={density === value}
-              aria-label={label}
-              onClick={() => onChange(value)}
-              className={cn(
-                'inline-flex h-6 w-8 cursor-pointer items-center justify-center rounded-full transition-colors duration-100',
-                density === value ? 'bg-surface-floating text-on-surface shadow-xs' : 'text-on-surface-muted hover:text-on-surface'
-              )}
-            >
-              <Icon name={icon} size={15} />
-            </button>
-          </Tooltip>
-        ))}
-      </div>
-    </div>
-  )
+  return <Settings.Row><span className="type-label text-on-surface-muted">Density</span>
+    <ToggleGroup.Root type="single" value={density} onValueChange={value => { if (value) onChange(value) }} aria-label="Density">
+      <ToggleGroup.Item value="comfortable" aria-label="Comfortable"><Icon name="density_medium" size={15} /></ToggleGroup.Item>
+      <ToggleGroup.Item value="compact" aria-label="Compact"><Icon name="density_small" size={15} /></ToggleGroup.Item>
+    </ToggleGroup.Root>
+  </Settings.Row>
 }
 
 /** The single home for appearance and account settings. */
@@ -137,7 +111,7 @@ export function SettingsDialog({
 }: SettingsDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="w-[min(92vw,460px)] gap-5">
+      <DialogContent size="sm" className="gap-5">
         <DialogHeader>
           <DialogTitle>Settings</DialogTitle>
           <DialogDescription>Appearance and account. Saved in this browser.</DialogDescription>

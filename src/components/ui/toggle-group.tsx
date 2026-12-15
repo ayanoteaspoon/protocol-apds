@@ -326,7 +326,7 @@ export const ToggleGroupItem = React.forwardRef<HTMLButtonElement, ToggleGroupIt
         onFocus={handleFocus}
         onKeyDown={handleKeyDown}
         className={cn(
-          'inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full font-medium transition-colors duration-100 cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ink disabled:pointer-events-none disabled:opacity-45 disabled:grayscale',
+          'apds-touch-target inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full font-medium transition-colors duration-100 cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ink disabled:pointer-events-none disabled:opacity-45 disabled:grayscale',
           ITEM_SIZES[meta.size],
           selected
             ? 'bg-primary-container inset-ring inset-ring-primary-container-edge text-on-primary-container hover:bg-primary-container-hover'

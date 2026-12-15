@@ -101,6 +101,7 @@ const font = readFileSync(FONT_OUT)
 // Same rules Google's stylesheet ships (it used to be linked from index.html
 // before index.css, so index.css still overrides display, size, etc.).
 const rules = css.slice(css.indexOf('.material-symbols-outlined')).trim()
+  .replace(/font-family: ['"]Material Symbols Outlined['"];?/, 'font-family: var(--apds-icon-font, "Material Symbols Outlined");')
 writeFileSync(
   CSS_OUT,
   `/*

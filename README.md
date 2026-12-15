@@ -139,7 +139,7 @@ In every mode, depth comes from tonal surface steps rather than shadows: cards s
 - Yellow marks primary actions, selection and the active item, and nothing else. Functional screens stay under about 0.3% bright-yellow pixels.
 - Checked controls and meters use the control pair (graphite + yellow mark on light, yellow + graphite mark on dark), so nothing ever sits yellow-on-yellow.
 - Charts use `--chart-1…5`, validated for colorblind safety (worst adjacent ΔE ≥ 26.6 in both modes). The yellow/cyan/magenta signal stripe is a brand mark and is never used for data.
-- **Density:** `data-density` on `<html>` sizes every control from tokens; on touch screens targets grow toward 44px and compact is ignored.
+- **Density:** `data-density` on `<html>` sizes every control from tokens; on touch screens button and selector targets grow to at least 44px and compact is ignored.
 
 **Type:** `Manrope` for UI text, `Archivo` Expanded for titles and numbers, `JetBrains Mono` for code and labels, Material Symbols for icons. All are self-hosted.
 
@@ -204,3 +204,7 @@ CI (`.github/workflows/deploy.yml`) runs tests, the icon check and the build, th
 ### Browser installation
 
 Mount `AppInstall.Provider` at the root and place `<AppInstall.Trigger variant="tonal">Install app</AppInstall.Trigger>` in a toolbar or settings dialog. The provider retains the browser's install offer until a click or installation. Triggers stay hidden without an offer. Applications supply their own installable manifest, icons, HTTPS origin and service worker strategy.
+
+## Consumer-driven composition
+
+See the [source-backed friction register](docs/consumer-frictions.md), [composition API guide](docs/composition.md), and [validation report](docs/consumer-validation.md). Responsive layout/type, choice cards, action tiles, settings slots, and a top/bottom navigation shell are public APIs. The lightweight `@teaspoonlabs/protocol-apds/composition` entry exports layout and typography without application patterns.

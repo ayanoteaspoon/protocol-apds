@@ -28,11 +28,14 @@ export function SegmentedControl<T extends string>({
   onChange,
   options,
   className,
-}: {
+  width = 'content',
+  ...props
+}: React.AriaAttributes & {
   value: T | null
   onChange: (value: T) => void
   options: SegmentOption<T>[]
   className?: string
+  width?: 'content' | 'full' | 'responsive'
 }) {
   const groupRef = React.useRef<HTMLDivElement | null>(null)
   const pillRef = React.useRef<HTMLSpanElement | null>(null)
@@ -115,10 +118,12 @@ export function SegmentedControl<T extends string>({
 
   return (
     <div
+      {...props}
       ref={groupRef}
+      data-width={width}
       role="radiogroup"
       className={cn(
-        'relative inline-flex max-w-full items-center overflow-x-auto rounded-full border border-outline-variant bg-surface-container p-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
+        'apds-segmented relative inline-flex max-w-full items-center overflow-x-auto rounded-full border border-outline-variant bg-surface-container p-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
         className
       )}
     >

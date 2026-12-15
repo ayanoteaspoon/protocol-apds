@@ -1,5 +1,6 @@
 import * as React from 'react'
 import { Slot } from '@radix-ui/react-slot'
+import { Container, type ContentWidth } from '../ui/layout'
 import { cn } from '@/lib/utils'
 
 /**
@@ -90,25 +91,28 @@ function PageActions({ className, ...props }: React.HTMLAttributes<HTMLDivElemen
   return <div className={cn('flex items-center gap-2', className)} {...props} />
 }
 
-type BodyInset = 'px-4' | 'px-5' | 'p-6' | 'none'
+type BodyInset = 'px-4' | 'px-5' | 'p-6' | 'none' | 'responsive'
 
 export interface PageBodyProps extends React.HTMLAttributes<HTMLDivElement> {
   inset?: BodyInset
+  /** Own the available flex height and vertical scrolling. Attach reading refs here. */
+  scroll?: boolean
 }
 
-function PageBody({ inset = 'px-5', className, ...props }: PageBodyProps) {
+const PageBody = React.forwardRef<HTMLDivElement, PageBodyProps>(function PageBody({ inset = 'px-5', scroll = false, className, ...props }, ref) {
   return (
     <div
-      data-ws-band={inset === 'none' ? '0' : inset}
-      className={cn(inset !== 'none' && inset, className)}
+      ref={ref}
+      data-ws-band={inset === 'none' || inset === 'responsive' ? '0' : inset}
+      className={cn(inset === 'responsive' ? 'p-4 sm:p-6' : inset !== 'none' && inset, scroll && 'min-h-0 flex-1 overflow-y-auto', className)}
       {...props}
     />
   )
-}
+})
 
 /** Centered content column; stays centered while the workspace morphs. */
-function PageCenter({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div data-ws-center="" className={cn('mx-auto', className)} {...props} />
+function PageCenter({ size = 'full', ...props }: React.HTMLAttributes<HTMLDivElement> & { size?: ContentWidth }) {
+  return <Container data-ws-center="" size={size} {...props} />
 }
 
 /**

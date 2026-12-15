@@ -21,7 +21,16 @@ const TabsAccordionDemo = lazyNamed(display, 'TabsAccordionDemo')
 const AvatarBreadcrumbCardDemo = lazyNamed(display, 'AvatarBreadcrumbCardDemo')
 const TableDemo = lazyNamed(display, 'TableDemo')
 
+const CompositionDemo = lazyNamed(() => import('@/components/catalog/composition-demo'), 'CompositionDemo')
+
 export const BUILTIN_ITEMS: CatalogItem[] = [
+  {
+    id: 'composition', title: 'Layout, Typography & Choice Cards', category: 'Data & Layout',
+    keywords: 'composition stack inline grid text heading prose choice card tile settings responsive',
+    file: 'ui/layout.tsx · ui/typography.tsx · ui/choice-card.tsx',
+    description: 'Responsive composition, multiline accessible selection and reusable settings slots.',
+    render: () => <CompositionDemo />,
+  },
   {
     id: 'buttons',
     title: 'Button',

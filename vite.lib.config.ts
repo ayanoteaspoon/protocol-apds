@@ -115,6 +115,7 @@ export default defineConfig({
     minify: false,
     lib: {
       entry: {
+        'entries/composition': path.resolve(__dirname, 'src/entries/composition.ts'),
         index: path.resolve(__dirname, 'src/index.ts'),
         'entries/charts': path.resolve(__dirname, 'src/entries/charts.ts'),
         'entries/data-table': path.resolve(__dirname, 'src/entries/data-table.ts'),
