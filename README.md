@@ -200,3 +200,7 @@ CI (`.github/workflows/deploy.yml`) runs tests, the icon check and the build, th
 - **Texturing (coming soon).** Terrain contours, the signal stripe and HUD ornaments become an optional, swappable texture layer, so a skin can bring its own surface treatment or none at all.
 - **Patterns layer, continued.** `App.tsx` as pure arrangement, with a check that enforces the import boundaries between layers; more shell regions (a second rail for Discord-style apps, a bottom tab bar, floating panels).
 - **Replica test.** Recreate an existing app's frontend using only arrangement of existing primitives and patterns, to prove the "no new CSS, no new components" goal.
+
+### Browser installation
+
+Mount `AppInstall.Provider` at the root and place `<AppInstall.Trigger variant="tonal">Install app</AppInstall.Trigger>` in a toolbar or settings dialog. The provider retains the browser's install offer until a click or installation. Triggers stay hidden without an offer. Applications supply their own installable manifest, icons, HTTPS origin and service worker strategy.
