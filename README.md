@@ -6,6 +6,37 @@
 
 The goal is that building or recreating an app's frontend should only take *arranging* existing components: no new CSS and no one-off components. Today's look (graphite, signal yellow, terrain contours, HUD ornaments) is the **default skin**, not the system itself. Swappable themes and textures are on the [roadmap](#roadmap).
 
+## Installation & Library Usage
+
+```bash
+npm install @teaspoonlabs/protocol-apds
+```
+
+### Stylesheets
+
+Import the compiled component stylesheet in your app entry (or CSS):
+
+```css
+@import "tailwindcss";
+@import "@teaspoonlabs/protocol-apds/styles.css";
+@import "@teaspoonlabs/protocol-apds/theme.css";
+```
+
+| Export | Purpose |
+| --- | --- |
+| `@teaspoonlabs/protocol-apds/styles.css` | Pre-compiled component styles, light/hybrid/dark CSS variables, density tokens, and self-hosted fonts (Manrope, Archivo, JetBrains Mono, plus the 174-glyph Material Symbols subset). |
+| `@teaspoonlabs/protocol-apds/theme.css` | Uncompiled Tailwind CSS v4 `@theme` / `@theme inline` token bridge and `type-display` / `type-label` utilities. Import alongside `@import "tailwindcss"` so consumer markup can use design-system utilities (`bg-surface-container`, `text-on-surface-muted`, `border-outline-variant`, `rounded-2xl`, etc.). |
+| `@teaspoonlabs/protocol-apds/icons-cdn.css` | Loads the full Material Symbols Outlined variable font from Google Fonts CDN for apps that use icon names outside the 174-glyph demo subset. In CSS files, place `@import "@teaspoonlabs/protocol-apds/icons-cdn.css";` first (before `@import "tailwindcss";`), or import it from JS/TS (`import '@teaspoonlabs/protocol-apds/icons-cdn.css'`). |
+
+### Tree-shaking & Subpath Exports
+
+The package ships preserved ESM modules (`"sideEffects": ["**/*.css"]`), so importing individual primitives such as `{ Button }` from `@teaspoonlabs/protocol-apds` tree-shakes unused heavy components (ECharts, DayPicker, TanStack Table, react-hook-form). Focused subpath entry points are also available:
+
+- `@teaspoonlabs/protocol-apds/charts` (`Chart`, `LineChart`, `BarChart`, `DonutChart`, `Sparkline`, `KpiTile`, `ChartCard`, `useChartTheme`, `formatCompact` — ECharts stays lazily code-split)
+- `@teaspoonlabs/protocol-apds/data-table` (`DataTable`, `dataTableColumns`)
+- `@teaspoonlabs/protocol-apds/date-picker` (`Calendar`, `DatePicker`, `DateRangePicker`, `DateIntervalPicker`, `RecurrenceInterval`, `DateSpanCalendar`, `TimeRangeInput`, `RangeInput`, `SelectRangeInput`)
+- `@teaspoonlabs/protocol-apds/form` (`Field`, `FormField`, `useFieldControl`)
+
 ## Architecture
 
 The code is split into three layers. Each layer may import only from the layers below it.

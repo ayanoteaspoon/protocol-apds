@@ -9,6 +9,7 @@
   },
   "include": [
     "src/index.ts",
+    "src/entries/**/*.ts",
     "src/components/ui/**/*.ts",
     "src/components/ui/**/*.tsx",
     "src/components/patterns/**/*.ts",

@@ -1,6 +1,4 @@
-// Protocol APDS — Library Entry Point
-import './styles/fonts.css'
-import './index.css'
+// Protocol APDS — Library Entry Point (pure ESM barrel; import CSS via `@teaspoonlabs/protocol-apds/styles.css`)
 
 // Primitives
 export * from './components/ui/accordion'
@@ -13,7 +11,6 @@ export * from './components/ui/breadcrumb'
 export * from './components/ui/button'
 export * from './components/ui/calendar'
 export * from './components/ui/card'
-export * from './components/ui/chart-engine'
 export * from './components/ui/chart'
 export * from './components/ui/charts'
 export * from './components/ui/checkbox'

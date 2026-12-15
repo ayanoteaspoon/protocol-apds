@@ -1,0 +1,121 @@
+/*
+ * Protocol APDS — Tailwind CSS v4 @theme token bridge.
+ *
+ * Consumer apps using Tailwind CSS v4 can import this uncompiled stylesheet
+ * alongside `@teaspoonlabs/protocol-apds/styles.css` so utilities like
+ * `bg-surface-container`, `text-on-surface-muted`, `border-outline-variant`,
+ * `font-display`, `type-display`, and `type-label` work in consumer markup:
+ *
+ *   @import "tailwindcss";
+ *   @import "@teaspoonlabs/protocol-apds/styles.css";
+ *   @import "@teaspoonlabs/protocol-apds/theme.css";
+ */
+
+/* Slightly squarer geometry than stock Material 3; pills stay pills. */
+@theme {
+  --radius-lg: 0.375rem;
+  --radius-xl: 0.5rem;
+  --radius-2xl: 0.75rem;
+  --radius-3xl: 1rem;
+}
+
+@theme inline {
+  /*
+   * Type by intent:
+   *   sans    → Manrope: all UI and body text. Open, calm, built for long sessions.
+   *   display → Archivo Expanded 800: titles, KPI numbers, the wordmark. Never body.
+   *   mono    → JetBrains Mono: code, IDs, and uppercase metadata labels.
+   */
+  --font-sans: "Manrope Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Archivo Variable", "Manrope Variable", sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-surface-dim: var(--surface-dim);
+  --color-surface: var(--surface);
+  --color-surface-container-low: var(--surface-container-low);
+  --color-surface-container: var(--surface-container);
+  --color-surface-container-high: var(--surface-container-high);
+  --color-surface-container-highest: var(--surface-container-highest);
+  --color-surface-floating: var(--surface-floating);
+  --color-surface-dialog: var(--surface-dialog);
+  --color-surface-dialog-card: var(--surface-dialog-card);
+  --color-surface-danger-floating: var(--surface-danger-floating);
+
+  --color-field: var(--field);
+  --color-field-hover: var(--field-hover);
+  --color-field-edge: var(--field-edge);
+
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-on-surface-muted: var(--on-surface-muted);
+
+  --color-outline-variant: var(--outline-variant);
+  --color-outline: var(--outline);
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-primary-container: var(--primary-container);
+  --color-on-primary-container: var(--on-primary-container);
+  --color-primary-container-hover: var(--primary-container-hover);
+  --color-primary-container-edge: var(--primary-container-edge);
+  --color-primary-ink: var(--primary-ink);
+
+  --color-inverse-surface: var(--inverse-surface);
+  --color-on-inverse-surface: var(--on-inverse-surface);
+  --color-control: var(--control);
+  --color-on-control: var(--on-control);
+  --color-neutral-action: var(--neutral-action);
+  --color-neutral-action-hover: var(--neutral-action-hover);
+  --color-on-neutral-action: var(--on-neutral-action);
+  --color-nav-active: var(--nav-active-bg);
+  --color-on-nav-active: var(--nav-active-fg);
+  --color-nav-active-icon: var(--nav-active-icon);
+
+  --color-signal-yellow: var(--signal-yellow);
+  --color-signal-cyan: var(--signal-cyan);
+  --color-signal-magenta: var(--signal-magenta);
+
+  --color-secondary-container: var(--secondary-container);
+  --color-on-secondary-container: var(--on-secondary-container);
+
+  --color-tertiary: var(--tertiary);
+  --color-tertiary-container: var(--tertiary-container);
+  --color-on-tertiary-container: var(--on-tertiary-container);
+
+  --color-warning: var(--warning);
+  --color-warning-container: var(--warning-container);
+  --color-on-warning-container: var(--on-warning-container);
+
+  --color-danger: var(--danger);
+  --color-danger-container: var(--danger-container);
+  --color-on-danger-container: var(--on-danger-container);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-code-bg: var(--code-bg);
+  --color-code-header: var(--code-header);
+}
+
+/* Display type: wide, heavy, sparing — page titles, KPIs, wordmark. */
+@utility type-display {
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.012em;
+  line-height: 1.05;
+}
+
+/* Metadata label: tiny uppercase mono ("01 / INVENTORY", section headers). */
+@utility type-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}

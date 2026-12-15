@@ -1,0 +1,10 @@
+/*
+ * Full Material Symbols Outlined variable font from Google Fonts CDN.
+ * Import this if your app uses icon names outside the self-hosted 174-glyph
+ * subset bundled in `@teaspoonlabs/protocol-apds/styles.css`.
+ *
+ * In a CSS file, place this `@import` first (before `@import "tailwindcss";`
+ * and `@import "@teaspoonlabs/protocol-apds/styles.css";`), or import it from
+ * JS/TS (`import '@teaspoonlabs/protocol-apds/icons-cdn.css'`).
+ */
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200');

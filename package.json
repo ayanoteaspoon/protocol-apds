@@ -1,6 +1,6 @@
 {
   "name": "@teaspoonlabs/protocol-apds",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Protocol APDS — All-Purpose Design System: fast React + Tailwind CSS v4 + Radix UI component system with Arknights: Endfield inspired Signal aesthetic.",
   "license": "MIT",
   "type": "module",
@@ -20,7 +20,25 @@
       "types": "./dist-lib/index.d.ts",
       "import": "./dist-lib/index.js"
     },
-    "./styles.css": "./dist-lib/styles.css"
+    "./charts": {
+      "types": "./dist-lib/entries/charts.d.ts",
+      "import": "./dist-lib/entries/charts.js"
+    },
+    "./data-table": {
+      "types": "./dist-lib/entries/data-table.d.ts",
+      "import": "./dist-lib/entries/data-table.js"
+    },
+    "./date-picker": {
+      "types": "./dist-lib/entries/date-picker.d.ts",
+      "import": "./dist-lib/entries/date-picker.js"
+    },
+    "./form": {
+      "types": "./dist-lib/entries/form.d.ts",
+      "import": "./dist-lib/entries/form.js"
+    },
+    "./styles.css": "./dist-lib/styles.css",
+    "./theme.css": "./dist-lib/theme.css",
+    "./icons-cdn.css": "./dist-lib/icons-cdn.css"
   },
   "files": [
     "dist-lib",
